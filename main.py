@@ -9,12 +9,15 @@ Standard library only, no network.
 """
 
 import os
-import sys
 from heapq import heappop, heappush
 
 
 def main():
-    in_dir = "/input"
+    # In the grading sandbox the case is mounted at /input and answers go
+    # to /output; the process driver instead names those directories with
+    # MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     in_path = os.path.join(in_dir, names[0])
     with open(in_path, "rb") as f:
@@ -96,7 +99,6 @@ def main():
                             dist[v] = nd
                             hpush(heap, (nd, v))
 
-    out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, names[0][:-3] + ".out")
     with open(out_path, "w") as f:
